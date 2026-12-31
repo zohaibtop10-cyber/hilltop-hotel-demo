@@ -318,6 +318,72 @@ footer a:hover{padding-left:6px}
  .reveal{opacity:1;transform:none}
  html{scroll-behavior:auto}
 }
+
+/* ===== Section background fix: clean alternating bands, strong contrast =====
+   Rhythm: white -> pale blue-grey -> white -> cream -> pale blue-grey
+           -> white -> cream -> pale blue-grey -> white -> navy footer.
+   Dark navy gradient panels (split / offers / location / footer) keep
+   white + gold text; every light band carries dark navy body text. */
+:root{--ink:#16233a;--muted:#3c4a61;--gold-d:#85631a;--line:#d9cba6}
+body{background:#ffffff;color:var(--ink)}
+section{padding:68px 0}
+.sec-white{background:#ffffff}
+.sec-blue{background:linear-gradient(180deg,#eaf0f7 0%,#e2ebf5 100%)}
+.sec-cream{background:linear-gradient(180deg,#fdf7e8 0%,#f9efda 100%)}
+/* hairline separators so adjacent light bands never blur together */
+.sec-blue,.sec-cream{border-top:1px solid #d7e0ec;border-bottom:1px solid #d7e0ec}
+.sec-cream{border-top-color:#e8d9b4;border-bottom-color:#e8d9b4}
+/* top bar + header: solid, legible */
+.topbar{color:#ffffff}
+.topbar a{color:var(--gold-xl)}
+header{background:#ffffff;border-bottom:1px solid #e3d7ba}
+header.scrolled{background:#ffffff}
+.logo b{color:var(--navy)}
+nav a{color:var(--navy)}
+/* light-band text: dark navy headings, deep slate body, dark gold eyebrow */
+.sec-head h2,.book .info h2{color:var(--navy)}
+.sec-head p,.book .info p,.note{color:var(--muted)}
+.eyebrow{color:var(--gold-d)}
+.book .info li{color:var(--ink);border-bottom-color:#c4d2e4}
+.book .info li b{color:var(--navy)}
+/* cards & panels on light bands: pure white so they lift off the band */
+.card,.amen div,.step,details,form,.rail button{background:#ffffff;border-color:#dccfa9}
+.sec-blue .card,.sec-blue .step,.sec-blue form{border-color:#c9d6e8}
+.card h3,.amen b,.step h3,summary,form h3,.field label{color:var(--navy)}
+.card p,.amen p,.step p,details p,form .sub{color:var(--muted)}
+.chips span{background:#f6ead0;color:#5a430e;border:1px solid #e6d3a3}
+.price b{color:var(--navy)}
+.price small{color:var(--muted)}
+.rail button{color:var(--navy);border-color:#b9c9de}
+.rail button.on{color:var(--gold-xl)}
+.field input,.field select,.field textarea{background:#ffffff;color:var(--ink);border-color:#b9c9de}
+/* dark navy panels: bright white headings, warm-white body, bright gold */
+.split,.offers{color:#ffffff}
+.split h2,.offers h2{color:#ffffff}
+.split p,.offers p{color:#f2ead2}
+.split li{color:#ffffff}
+.split .eyebrow,.offers .eyebrow{color:var(--gold-xl)}
+.offer{background:rgba(255,255,255,.10);border-color:rgba(243,217,139,.65)}
+.offer b{color:var(--gold-xl)}
+.offer p{color:#f7f0da}
+.loc div{color:#ffffff}
+.loc b{color:var(--gold-xl)}
+.loc p{color:#eef1f8}
+footer{color:#eef1f8;margin-top:0}
+footer h4{color:#ffffff}
+footer a,footer p{color:#e6ebf5}
+footer a:hover{color:var(--gold-xl)}
+footer .fine{color:#dbe4f2}
+/* popup: white sheet, dark text, gold checks legible */
+.sheet{background:#ffffff;color:var(--ink)}
+.sheet h2{color:var(--navy)}
+.sheet p{color:var(--muted)}
+.sheet li{color:var(--ink)}
+.sheet li::before{color:var(--gold-d)}
+.rel h4{color:var(--navy)}
+.rel a{background:#ffffff;border-color:#dccfa9}
+.rel span{color:var(--navy)}
+@media(max-width:700px){section{padding:48px 0}}
 </style>
 </head>
 <body>
@@ -357,7 +423,7 @@ footer a:hover{padding-left:6px}
 </div>
 </div>
 
-<section><div class="wrap">
+<section class="sec-white"><div class="wrap">
 <div class="split">
 <img src="__IMG0__" alt="Hotel lobby and reception (concept image)">
 <div class="txt">
@@ -375,7 +441,7 @@ footer a:hover{padding-left:6px}
 </div>
 </div></section>
 
-<section id="rooms" style="padding-top:10px"><div class="wrap">
+<section id="rooms" class="sec-blue"><div class="wrap">
 <div class="sec-head">
 <p class="eyebrow">Rooms &amp; Suites</p>
 <h2>Five room categories, shown in full</h2>
@@ -391,7 +457,7 @@ footer a:hover{padding-left:6px}
 <p class="note">Photos are concept images for this demo — final version carries Hilltop Hotel's own room photography.</p>
 </div></section>
 
-<section id="offers" style="padding-top:10px"><div class="wrap">
+<section id="offers" class="sec-white"><div class="wrap">
 <div class="offers">
 <div>
 <p class="eyebrow" style="color:#f3d98b">Direct-booking advantages</p>
@@ -407,7 +473,7 @@ footer a:hover{padding-left:6px}
 </div>
 </div></section>
 
-<section id="amenities" style="padding-top:10px"><div class="wrap">
+<section id="amenities" class="sec-cream"><div class="wrap">
 <div class="sec-head">
 <p class="eyebrow">Amenities &amp; Services</p>
 <h2>Everything a Karachi stay needs</h2>
@@ -429,7 +495,7 @@ footer a:hover{padding-left:6px}
 </div>
 </div></section>
 
-<section style="padding-top:10px"><div class="wrap">
+<section class="sec-blue"><div class="wrap">
 <div class="sec-head">
 <p class="eyebrow">How booking works</p>
 <h2>Confirmed in three simple steps</h2>
@@ -441,7 +507,7 @@ footer a:hover{padding-left:6px}
 </div>
 </div></section>
 
-<section id="gallery" style="padding-top:10px"><div class="wrap">
+<section id="gallery" class="sec-white"><div class="wrap">
 <div class="sec-head">
 <p class="eyebrow">Gallery</p>
 <h2>A look inside Hilltop</h2>
@@ -455,7 +521,7 @@ footer a:hover{padding-left:6px}
 </div>
 </div></section>
 
-<section id="faq" style="padding-top:10px"><div class="wrap">
+<section id="faq" class="sec-cream"><div class="wrap">
 <div class="sec-head">
 <p class="eyebrow">Good to know</p>
 <h2>Frequently asked questions</h2>
@@ -471,7 +537,7 @@ footer a:hover{padding-left:6px}
 </div>
 </div></section>
 
-<section id="book" style="padding-top:10px"><div class="wrap">
+<section id="book" class="sec-blue"><div class="wrap">
 <div class="book">
 <div class="info">
 <p class="eyebrow">Book direct</p>
@@ -504,7 +570,7 @@ footer a:hover{padding-left:6px}
 </div>
 </div></section>
 
-<section id="location" style="padding-top:10px"><div class="wrap">
+<section id="location" class="sec-white"><div class="wrap">
 <div class="sec-head">
 <p class="eyebrow">Location</p>
 <h2>In the middle of everything</h2>
